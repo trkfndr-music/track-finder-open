@@ -4,6 +4,8 @@ Find music by place, mood or genre, and keep what you like in a digital CD book.
 
 This is a small, open source version of the search and save features in TRK FNDR, a human-curated music discovery platform. It runs entirely in the browser: no account, database or API keys.
 
+Maintained by CJ Galvin.
+
 ## Run it
 
 You need Node.js 20 or newer.
