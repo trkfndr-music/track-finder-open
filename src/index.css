@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 270 50% 5%;
+    --foreground: 270 20% 95%;
+
+    --card: 270 40% 10%;
+    --card-foreground: 270 20% 95%;
+
+    --popover: 270 40% 10%;
+    --popover-foreground: 270 20% 95%;
+
+    --primary: 280 100% 65%;
+    --primary-foreground: 270 50% 5%;
+
+    --secondary: 270 30% 15%;
+    --secondary-foreground: 270 20% 95%;
+
+    --muted: 270 25% 18%;
+    --muted-foreground: 270 15% 55%;
+
+    --accent: 320 100% 60%;
+    --accent-foreground: 270 50% 5%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 280 40% 25%;
+    --input: 270 30% 18%;
+    --ring: 280 100% 65%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 270 45% 8%;
+    --sidebar-foreground: 270 20% 95%;
+    --sidebar-primary: 280 100% 65%;
+    --sidebar-primary-foreground: 270 50% 5%;
+    --sidebar-accent: 270 30% 15%;
+    --sidebar-accent-foreground: 270 20% 95%;
+    --sidebar-border: 280 40% 20%;
+    --sidebar-ring: 280 100% 65%;
+
+    /* Neon glow tokens */
+    --neon-purple: 280 100% 65%;
+    --neon-pink: 320 100% 60%;
+    --neon-blue: 220 100% 60%;
+    
+    /* Custom tokens */
+    --gradient-neon: linear-gradient(135deg, hsl(280 100% 65%) 0%, hsl(320 100% 60%) 50%, hsl(220 100% 60%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(270 40% 12% / 0.8) 0%, hsl(270 45% 8% / 0.6) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, hsl(280 100% 65% / 0.2) 0%, transparent 70%);
+    --shadow-neon: 0 0 20px hsl(280 100% 65% / 0.4), 0 0 40px hsl(280 100% 65% / 0.2), 0 0 60px hsl(320 100% 60% / 0.1);
+    --shadow-neon-strong: 0 0 10px hsl(280 100% 65% / 0.6), 0 0 30px hsl(280 100% 65% / 0.4), 0 0 60px hsl(320 100% 60% / 0.2);
+    --shadow-card: 0 8px 32px hsl(270 50% 5% / 0.6);
+    --glass-bg: hsl(270 40% 12% / 0.4);
+    --glass-border: hsl(280 60% 50% / 0.3);
+  }
+
+  .dark {
+    --background: 270 50% 5%;
+    --foreground: 270 20% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    background: 
+      radial-gradient(ellipse at 20% 20%, hsl(280 100% 65% / 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, hsl(320 100% 60% / 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, hsl(220 100% 60% / 0.04) 0%, transparent 70%),
+      hsl(var(--background));
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-neon);
+  }
+
+  /* Glassmorphism card */
+  .card-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 
+      var(--shadow-card),
+      inset 0 1px 0 hsl(280 60% 70% / 0.1),
+      0 0 0 1px hsl(280 100% 65% / 0.05);
+  }
+
+  /* Neon glow effect */
+  .glow-effect {
+    box-shadow: var(--shadow-neon);
+    border-color: hsl(280 100% 65% / 0.5);
+  }
+
+  /* Neon border animation */
+  .neon-border {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .neon-border::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--gradient-neon);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+  }
+
+  .neon-border:hover::before {
+    opacity: 1;
+  }
+
+  .neon-border:hover {
+    box-shadow: var(--shadow-neon-strong);
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-neon);
+  }
+
+  .flip-card {
+    perspective: 1000px;
+  }
+
+  .flip-card-inner {
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+  }
+
+  .flip-card:hover .flip-card-inner {
+    transform: rotateY(10deg);
+  }
+
+  /* Glowing button effect */
+  .glow-button {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .glow-button::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: var(--gradient-neon);
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+    filter: blur(8px);
+  }
+
+  .glow-button:hover::before {
+    opacity: 0.7;
+  }
+
+  /* Animated gradient background */
+  @keyframes gradient-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  /* Pulsing glow */
+  @keyframes glow-pulse {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(280 100% 65% / 0.3), 0 0 40px hsl(280 100% 65% / 0.1);
+    }
+    50% {
+      box-shadow: 0 0 30px hsl(280 100% 65% / 0.5), 0 0 60px hsl(280 100% 65% / 0.2);
+    }
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+}
